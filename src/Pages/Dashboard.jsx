@@ -1,29 +1,11 @@
 
-import { useState } from "react";
-import { useLocation } from "react-router-dom";
-
 function Dashboard() {
-
-  const location = useLocation();
-
-  const [userdata, setuserdata] = useState("");
-
-  function displaydata() {
-    setuserdata(location.state);
-  }
-
   return (
-    <div className="min-h-screen bg-slate-100 p-8">
-      <div className="max-w-3xl mx-auto bg-white p-10 rounded-2xl shadow">
-
-        <p className="mt-3 text-gray-600">
-          {userdata.name}
-        </p>
-
-        <p className="mt-2 text-gray-600">
-          {userdata.email}
-        </p>
-
+    <div className="min-h-screen bg-gray-100 flex justify-center items-center">
+      <div className="bg-white p-10 rounded-lg shadow-md text-center">
+        <h1 className="text-3xl font-bold text-blue-600">
+          ClassNotify Dashboard
+        </h1>
       </div>
     </div>
   );

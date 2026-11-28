@@ -15,27 +15,57 @@ function Login() {
     if (email === "" || password === "") {
       alert("Please enter email and password");
     } else {
-      navigate("/admin/dashboard");
+      navigate("/dashboard");
     }
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-5">
-      <div className="bg-white w-full max-w-lg p-10 rounded-2xl shadow-lg">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100">
+      <div className="bg-white p-8 rounded-lg shadow-md w-96">
 
-        <form onSubmit={handleLogin} className="flex flex-col gap-5">
+        <h1 className="text-3xl font-bold text-center mb-6">
+          ClassNotify
+        </h1>
 
-          <input type="email" placeholder="Enter your email" value={email}
-          onChange={(e) => setEmail(e.target.value)} required className="w-full p-4 border border-gray-300 rounded-lg" />
+        <form onSubmit={handleLogin}>
 
-          <input type="password" placeholder="Enter your password" value={password}
-          onChange={(e) => setPassword(e.target.value)} required className="w-full p-4 border border-gray-300 rounded-lg" />
+          <input
+            type="email"
+            placeholder="Enter Email"
+            className="w-full border p-3 rounded mb-4"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-          <button type="submit" className="w-full bg-green-700 text-white p-4 rounded-lg font-semibold hover:bg-green-800">
+          <input
+            type="password"
+            placeholder="Enter Password"
+            className="w-full border p-3 rounded mb-4"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700"
+          >
             Login
           </button>
 
         </form>
+
+        <p className="text-center mt-4">
+          Don't have an account?
+          <button
+            type="button"
+            onClick={() => navigate("/register")}
+            className="text-blue-600 ml-2"
+          >
+            Register
+          </button>
+        </p>
 
       </div>
     </div>
