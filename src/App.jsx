@@ -1,20 +1,19 @@
 
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 import AdminRegister from "./Pages/Admin/AdminRegister";
 import AdminLogin from "./Pages/Admin/AdminLogin";
 import AdminDashboard from "./Pages/Admin/AdminDashboard";
 
+import StudentRegister from "./Pages/Student/StudentRegister";
 import StudentLogin from "./Pages/Student/StudentLogin";
 import StudentDashboard from "./Pages/Student/StudentDashboard";
 
 function RoleSelection() {
-
     const navigate = useNavigate();
 
     return (
         <div className="min-h-screen bg-sky-400 flex items-center justify-center p-4">
-
             <div className="bg-sky-100 p-10 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-6">
 
                 <h1 className="text-3xl font-bold text-center text-blue-700">
@@ -33,7 +32,7 @@ function RoleSelection() {
                 </button>
 
                 <button
-                    onClick={() => navigate("/student/login")}
+                    onClick={() => navigate("/student/register")}
                     className="w-full bg-green-600 text-white p-4 rounded-xl font-bold hover:bg-green-700"
                 >
                     User
@@ -45,17 +44,19 @@ function RoleSelection() {
 }
 
 function App() {
-
     return (
         <BrowserRouter>
             <Routes>
 
                 <Route path="/" element={<RoleSelection />} />
 
+                {/* Admin Routes */}
                 <Route path="/admin/register" element={<AdminRegister />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
+                {/* Student Routes */}
+                <Route path="/student/register" element={<StudentRegister />} />
                 <Route path="/student/login" element={<StudentLogin />} />
                 <Route path="/student/dashboard" element={<StudentDashboard />} />
 

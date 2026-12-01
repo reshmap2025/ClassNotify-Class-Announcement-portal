@@ -1,20 +1,53 @@
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import { useNavigate } from "react-router-dom";
+import API from "../../api";
+
+const loginschema = z.object({
+    email: z.string().email("Enter valid email"),
+    password: z.string().min(6, "Password must contain at least 6 characters")
+});
 
 function StudentLogin() {
 
     const navigate = useNavigate();
 
-    function onSubmit(e) {
-        e.preventDefault();
-        navigate("/student/dashboard");
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: zodResolver(loginschema)
+    });
+
+    const onSubmit1 = async (data) => {
+        console.log(data);
+
+        try {
+            const response = await API.post("/api/users/login", data);
+
+            if (response.data.success === true) {
+
+                if (response.data.user.role !== "student") {
+                    alert("Student account only allowed");
+                    return;
+                }
+
+                alert("Login success");
+                navigate("/student/dashboard");
+
+            } else {
+                console.log(response.data);
+            }
+
+        } catch (error) {
+            console.log(error.response?.data || error.message);
+        }
     }
 
     return (
         <div className="min-h-screen bg-sky-400 flex items-center justify-center p-4">
 
             <form
-                onSubmit={onSubmit}
+                onSubmit={handleSubmit(onSubmit1)}
                 className="bg-sky-100 p-10 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-5"
             >
 
@@ -30,9 +63,13 @@ function StudentLogin() {
                     <input
                         type="email"
                         placeholder="Enter your email"
-                        required
+                        {...register("email")}
                         className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600"
                     />
+
+                    <p className="text-red-600 text-sm">
+                        {errors.email?.message}
+                    </p>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -43,9 +80,13 @@ function StudentLogin() {
                     <input
                         type="password"
                         placeholder="Enter your password"
-                        required
+                        {...register("password")}
                         className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600"
                     />
+
+                    <p className="text-red-600 text-sm">
+                        {errors.password?.message}
+                    </p>
                 </div>
 
                 <button
