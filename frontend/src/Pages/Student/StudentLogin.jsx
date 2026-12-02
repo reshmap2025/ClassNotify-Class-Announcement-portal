@@ -18,10 +18,10 @@ function StudentLogin() {
         resolver: zodResolver(loginschema)
     });
 
-    const onSubmit1 = async (data) => {
-        console.log(data);
+    async function onSubmit1(data) {
 
         try {
+
             const response = await API.post("/api/users/login", data);
 
             if (response.data.success === true) {
@@ -31,15 +31,19 @@ function StudentLogin() {
                     return;
                 }
 
+                localStorage.setItem("studentUser", JSON.stringify(response.data.user));
+                sessionStorage.setItem("studentPassword", data.password);
+
                 alert("Login success");
                 navigate("/student/dashboard");
 
             } else {
-                console.log(response.data);
+                alert(response.data.message);
             }
 
         } catch (error) {
-            console.log(error.response?.data || error.message);
+            console.log(error);
+            alert(error.response?.data?.message || "Server connection failed");
         }
     }
 

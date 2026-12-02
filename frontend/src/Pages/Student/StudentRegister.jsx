@@ -1,8 +1,42 @@
 
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import API from "../../api";
 
 function StudentRegister() {
+
     const navigate = useNavigate();
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    async function onSubmit() {
+
+        try {
+
+            const response = await API.post("/api/users/register", {
+                name: name,
+                email: email,
+                password: password,
+                role: "student",
+                department: "AIDS",
+                year: "2",
+                section: "C"
+            });
+
+            if (response.data.success) {
+                alert("Registration successful");
+                navigate("/student/login");
+            } else {
+                alert(response.data.message);
+            }
+
+        } catch (error) {
+            console.log(error);
+            alert(error.response?.data?.message || "Registration failed");
+        }
+    }
 
     return (
         <div className="min-h-screen bg-sky-100 flex items-center justify-center p-4">
@@ -13,29 +47,40 @@ function StudentRegister() {
                     Student Register
                 </h1>
 
-                <form className="flex flex-col gap-4">
+                <form onSubmit={(e) => {
+                    e.preventDefault();
+                    onSubmit();
+                }} className="flex flex-col gap-4">
 
                     <input
                         type="text"
                         placeholder="Enter Name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         className="border p-3 rounded-lg"
+                        required
                     />
 
                     <input
                         type="email"
                         placeholder="Enter Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         className="border p-3 rounded-lg"
+                        required
                     />
 
                     <input
                         type="password"
                         placeholder="Enter Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                         className="border p-3 rounded-lg"
+                        required
                     />
 
                     <button
-                        type="button"
-                        onClick={() => navigate("/student/login")}
+                        type="submit"
                         className="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
                     >
                         Register

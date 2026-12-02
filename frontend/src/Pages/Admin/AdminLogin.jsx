@@ -12,10 +12,41 @@ function AdminLogin() {
         resolver: zodResolver(adminloginschema)
     });
 
-    function onSubmit(data) {
-        console.log(data);
-        alert("Login successful");
-        navigate("/admin/dashboard");
+    async function onSubmit(data) {
+
+        try {
+
+            const response = await fetch("http://localhost:5001/api/users/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+
+                if (result.user.role !== "admin") {
+                    alert("Admin account only");
+                    return;
+                }
+
+                localStorage.setItem("adminUser", JSON.stringify(result.user));
+                sessionStorage.setItem("adminPassword", data.password);
+
+                alert("Login successful");
+                navigate("/admin/dashboard");
+
+            } else {
+                alert(result.message);
+            }
+
+        } catch (error) {
+            console.log(error);
+            alert("Server connection failed");
+        }
     }
 
     return (
@@ -39,7 +70,7 @@ function AdminLogin() {
                         type="email"
                         placeholder="Enter your email"
                         {...register("email")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
+                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600"
                     />
 
                     <p className="text-red-600 text-sm">
@@ -56,7 +87,7 @@ function AdminLogin() {
                         type="password"
                         placeholder="Enter your password"
                         {...register("password")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
+                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600"
                     />
 
                     <p className="text-red-600 text-sm">
@@ -73,6 +104,7 @@ function AdminLogin() {
 
                 <p className="text-center text-gray-700">
                     Don't have an account?
+
                     <span
                         onClick={() => navigate("/admin/register")}
                         className="text-blue-700 font-bold cursor-pointer ml-1"

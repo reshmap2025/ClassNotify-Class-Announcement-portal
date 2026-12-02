@@ -12,10 +12,37 @@ function AdminRegister() {
         resolver: zodResolver(adminregisterschema)
     });
 
-    function onSubmit1(data) {
-        console.log(data);
-        alert("Registration successful");
-        navigate("/admin/login");
+    async function onSubmit1(data) {
+
+        try {
+
+            const response = await fetch("http://localhost:5001/api/users/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: data.name,
+                    email: data.email,
+                    password: data.password,
+                    role: "admin",
+                    department: "Administration"
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                alert("Registration successful");
+                navigate("/admin/login");
+            } else {
+                alert(result.message);
+            }
+
+        } catch (error) {
+            console.log(error);
+            alert("Server connection failed");
+        }
     }
 
     return (

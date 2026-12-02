@@ -13,7 +13,7 @@ const registerUser = async (req, res) => {
             })
         }
 
-        if (!["student", "faculty"].includes(role)) {
+       if (!["student", "faculty", "admin"].includes(role)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid user role"
