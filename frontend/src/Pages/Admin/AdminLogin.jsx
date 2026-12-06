@@ -70,7 +70,7 @@ function AdminLogin() {
                         type="email"
                         placeholder="Enter your email"
                         {...register("email")}
-                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-blue-600"
+                        className="w-full p-4 rounded-xl border-2 border-sky-300 outline-none focus:border-green-600"
                     />
 
                     <p className="text-red-600 text-sm">
