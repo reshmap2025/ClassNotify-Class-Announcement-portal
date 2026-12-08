@@ -1,32 +1,103 @@
 
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function StudentDashboard() {
 
-    const student = JSON.parse(localStorage.getItem("studentUser"));
-    const password = sessionStorage.getItem("studentPassword");
+    const navigate = useNavigate();
 
-    function showDetails() {
+    const [department, setDepartment] = useState("");
+    const [year, setYear] = useState("");
+    const [section, setSection] = useState("");
 
-        console.log(student.name);
-        console.log(student.email);
-        console.log(password);
+    function handleSubmit() {
+
+        if (!department || !year || !section) {
+            alert("Please select all fields");
+            return;
+        }
+
+        navigate("/student/announcements", {
+            state: {
+                department,
+                year,
+                section
+            }
+        });
 
     }
 
     return (
-        <div className="min-h-screen bg-white p-10">
+        <div className="min-h-screen bg-sky-100 flex items-center justify-center">
 
-            <p
-                onClick={showDetails}
-                className="text-2xl font-semibold cursor-pointer"
-            >
-                {student.name}
-            </p>
+            <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
 
-            <p className="text-2xl mt-3">
-                {password}
-            </p>
+                <h1 className="text-3xl font-bold text-center text-blue-700 mb-8">
+                    Student Announcements
+                </h1>
+
+                <div className="flex flex-col gap-2 mb-5">
+
+                    <label className="font-semibold">Department</label>
+
+                    <select
+                        value={department}
+                        onChange={(e) => setDepartment(e.target.value)}
+                        className="p-3 border rounded-lg"
+                    >
+                        <option value="">Select Department</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="IT">IT</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                    </select>
+
+                </div>
+
+                <div className="flex flex-col gap-2 mb-5">
+
+                    <label className="font-semibold">Year</label>
+
+                    <select
+                        value={year}
+                        onChange={(e) => setYear(e.target.value)}
+                        className="p-3 border rounded-lg"
+                    >
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+
+                </div>
+
+                <div className="flex flex-col gap-2 mb-8">
+
+                    <label className="font-semibold">Section</label>
+
+                    <select
+                        value={section}
+                        onChange={(e) => setSection(e.target.value)}
+                        className="p-3 border rounded-lg"
+                    >
+                        <option value="">Select Section</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+
+                </div>
+
+                <button
+                    onClick={handleSubmit}
+                    className="w-full bg-blue-600 text-white p-3 rounded-full font-bold hover:bg-blue-700"
+                >
+                    OK
+                </button>
+
+            </div>
 
         </div>
     );

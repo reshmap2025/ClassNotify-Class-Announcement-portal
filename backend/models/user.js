@@ -19,13 +19,6 @@ const userSchema = new mongoose.Schema({
         required: true,
         minlength: 8
     },
-    age: {
-        type: Number,
-        min: 18,
-        required: function () {
-            return this.role === "student";
-        }
-    },
     role: {
         type: String,
         enum: ["admin", "student"],

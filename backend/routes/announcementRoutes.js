@@ -1,10 +1,15 @@
 
-const express = require("express")
-const router = express.Router()
+const express = require("express");
 
-const { createAnnouncement, getAnnouncements } = require("../controller/announcementController")
+const router = express.Router();
 
-router.post("/create", createAnnouncement)
-router.get("/get", getAnnouncements)
+const {
+    createAnnouncement,
+    getAnnouncements
+} = require("../controller/announcementController");
 
-module.exports = router
+router.post("/create", createAnnouncement);
+
+router.get("/get", getAnnouncements);
+
+module.exports = router;

@@ -7,9 +7,6 @@ const dotenv = require("dotenv")
 
 dotenv.config()
 
-const errorhandlingmiddleware = require("./middleware/errorhandlingMiddleware")
-const ratelimit = require("./middleware/ratelimitMiddleware")
-
 const userRoutes = require("./routes/userRoutes")
 const announcementRoutes = require("./routes/announcementRoutes")
 
@@ -47,13 +44,9 @@ app.use(cors(corsOptions))
 
 app.use(express.json())
 
-app.use(ratelimit)
-
-
 app.use("/api/users", userRoutes)
 
 app.use("/api/announcements", announcementRoutes)
-
 
 app.get("/api/get", (req, res) => {
 
@@ -63,10 +56,6 @@ app.get("/api/get", (req, res) => {
     })
 
 })
-
-
-app.use(errorhandlingmiddleware)
-
 
 app.listen(process.env.PORT || 5001, () => {
 

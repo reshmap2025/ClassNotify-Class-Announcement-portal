@@ -1,32 +1,34 @@
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function AdminDashboard() {
 
-    const [users, setUsers] = useState([]);
-
     const navigate = useNavigate();
 
-    async function getUsers() {
-        try {
-            const response = await fetch("http://localhost:5001/api/users/getusers");
-            const data = await response.json();
-
-            if (data.success) {
-                setUsers(data.data);
-            } else {
-                alert(data.message);
-            }
-
-        } catch (error) {
-            console.log(error);
-            alert("Unable to fetch users");
-        }
-    }
+    const [department, setDepartment] = useState("");
+    const [year, setYear] = useState("");
+    const [section, setSection] = useState("");
 
     function logout() {
         navigate("/admin/login");
+    }
+
+    function handleSubmit() {
+
+        if (!department || !year || !section) {
+            alert("Please select all fields");
+            return;
+        }
+
+        navigate("/admin/announcement", {
+            state: {
+                department,
+                year,
+                section
+            }
+        });
+
     }
 
     return (
@@ -47,104 +49,80 @@ function AdminDashboard() {
 
             </div>
 
-            <div className="p-8">
+            <div className="min-h-[85vh] flex items-center justify-center p-4">
 
-                <div className="bg-white p-8 rounded-xl shadow-lg mb-5">
+                <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
 
-                    <h1 className="text-3xl font-bold text-blue-700 mb-5">
-                        Admin Dashboard
+                    <h1 className="text-3xl font-bold text-center text-blue-700 mb-8">
+                        Admin Announcements
                     </h1>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="flex flex-col gap-2 mb-5">
 
-                        <div>
-                            <label className="block font-semibold mb-2">
-                                Department
-                            </label>
+                        <label className="font-semibold">
+                            Department
+                        </label>
 
-                            <select className="w-full border border-blue-300 rounded-lg p-3">
-                                <option>Select Department</option>
-                                <option>CSE</option>
-                                <option>ECE</option>
-                                <option>IT</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block font-semibold mb-2">
-                                Year
-                            </label>
-
-                            <select className="w-full border border-blue-300 rounded-lg p-3">
-                                <option>Select Year</option>
-                                <option>1st Year</option>
-                                <option>2nd Year</option>
-                                <option>3rd Year</option>
-                                <option>4th Year</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block font-semibold mb-2">
-                                Class
-                            </label>
-
-                            <select className="w-full border border-blue-300 rounded-lg p-3">
-                                <option>Select Class</option>
-                                <option>A</option>
-                                <option>B</option>
-                                <option>C</option>
-                            </select>
-                        </div>
+                        <select
+                            value={department}
+                            onChange={(e) => setDepartment(e.target.value)}
+                            className="p-3 border rounded-lg"
+                        >
+                            <option value="">Select Department</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="IT">IT</option>
+                            <option value="EEE">EEE</option>
+                            <option value="MECH">MECH</option>
+                        </select>
 
                     </div>
 
-                </div>
+                    <div className="flex flex-col gap-2 mb-5">
 
-                <div className="bg-white p-8 rounded-xl shadow-lg">
+                        <label className="font-semibold">
+                            Year
+                        </label>
 
-                    <h2 className="text-3xl font-bold text-blue-700 mb-3">
-                        User Details
-                    </h2>
+                        <select
+                            value={year}
+                            onChange={(e) => setYear(e.target.value)}
+                            className="p-3 border rounded-lg"
+                        >
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+
+                    </div>
+
+                    <div className="flex flex-col gap-2 mb-8">
+
+                        <label className="font-semibold">
+                            Section
+                        </label>
+
+                        <select
+                            value={section}
+                            onChange={(e) => setSection(e.target.value)}
+                            className="p-3 border rounded-lg"
+                        >
+                            <option value="">Select Section</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                        </select>
+
+                    </div>
 
                     <button
-                        onClick={getUsers}
-                        className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold mb-3 hover:bg-blue-700"
+                        onClick={handleSubmit}
+                        className="w-full bg-blue-600 text-white p-3 rounded-full font-bold hover:bg-blue-700"
                     >
-                        Get Users
+                        OK
                     </button>
-
-                    <div className="overflow-x-auto">
-
-                        <table className="w-full text-left border border-gray-300">
-
-                            <thead className="bg-blue-600 text-white">
-                                <tr>
-                                    <th className="p-3">S.NO</th>
-                                    <th className="p-3">User ID</th>
-                                    <th className="p-3">Name</th>
-                                    <th className="p-3">Email</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {users.map((user, index) => (
-                                    <tr key={user._id} className="border-b border-gray-300">
-                                        <td className="p-3">{index + 1}</td>
-                                        <td className="p-3">{user._id}</td>
-                                        <td className="p-3">{user.name}</td>
-                                        <td className="p-3">{user.email}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <h3 className="text-lg font-bold mt-4">
-                        Total Users: {users.length}
-                    </h3>
 
                 </div>
 

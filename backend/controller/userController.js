@@ -2,9 +2,24 @@
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
 
+
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password, age, role, department } = req.body;
+        const { name, email, password, role, department } = req.body;
+
+        if (!name || !email || !password || !role || !department) {
+            return res.status(400).json({
+                success: false,
+                message: "Every field required"
+            });
+        }
+
+        if (!["admin", "student"].includes(role)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid role"
+            });
+        }
 
         const existinguser = await User.findOne({ email });
 
@@ -21,7 +36,6 @@ const registerUser = async (req, res) => {
             name,
             email,
             password: hashedpassword,
-            age,
             role,
             department
         });
@@ -31,7 +45,13 @@ const registerUser = async (req, res) => {
         return res.status(201).json({
             success: true,
             message: "Registration successful",
-            data: data
+            data: {
+                id: data._id,
+                name: data.name,
+                email: data.email,
+                role: data.role,
+                department: data.department
+            }
         });
 
     } catch (error) {
@@ -43,6 +63,7 @@ const registerUser = async (req, res) => {
         });
     }
 };
+
 
 
 const loginUser = async (req, res) => {
@@ -77,8 +98,8 @@ const loginUser = async (req, res) => {
                 id: user._id,
                 name: user.name,
                 email: user.email,
-                age: user.age,
-                role: user.role
+                role: user.role,
+                department: user.department
             }
         });
 
@@ -91,6 +112,7 @@ const loginUser = async (req, res) => {
         });
     }
 };
+
 
 
 const getusers = async (req, res) => {

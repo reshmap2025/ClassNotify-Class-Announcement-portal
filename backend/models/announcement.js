@@ -2,11 +2,26 @@
 const mongoose = require("mongoose");
 
 const announcementSchema = new mongoose.Schema({
-    title: String,
-    description: String,
-    department: String,
-    year: String,
-    section: String,
+    title: {
+        type: String,
+        required: true
+    },
+    description: {
+        type: String,
+        required: true
+    },
+    department: {
+        type: String,
+        required: true
+    },
+    year: {
+        type: String,
+        required: true
+    },
+    section: {
+        type: String,
+        required: true
+    },
     postedBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
@@ -15,6 +30,6 @@ const announcementSchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     }
-})
+});
 
 module.exports = mongoose.model("Announcement", announcementSchema);
