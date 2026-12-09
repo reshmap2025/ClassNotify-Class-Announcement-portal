@@ -1,32 +1,50 @@
 
 const mongoose = require("mongoose");
 
-const userSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema(
+  {
     name: {
-        type: String,
-        required: true,
-        minlength: [3, "Name should be minimum of 3 char"]
+      type: String,
+      required: true,
+      trim: true
     },
+
     email: {
-        type: String,
-        required: true,
-        unique: true,
-        lowercase: true,
-        trim: true
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true
     },
+
     password: {
-        type: String,
-        required: true,
-        minlength: 8
+      type: String,
+      required: true,
+      minlength: 6,
+      trim: true
     },
+
     role: {
-        type: String,
-        enum: ["admin", "student"],
-        required: true
+      type: String,
+      enum: ["admin", "student"],
+      default: "student",
+      required: true
     },
+
     department: {
-        type: String
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    profilePhotoKey: {
+      type: String,
+      default: null
     }
-});
+  },
+  {
+    timestamps: true
+  }
+);
 
 module.exports = mongoose.model("User", userSchema);

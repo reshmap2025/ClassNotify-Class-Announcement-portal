@@ -5,9 +5,9 @@ const createAnnouncement = async (req, res) => {
 
     try {
 
-        const { title, description, department, year, section, postedBy } = req.body;
+        const { title, description, department, year, section } = req.body;
 
-        if (!title || !description || !department || !year || !section || !postedBy) {
+        if (!title || !description || !department || !year || !section) {
             return res.status(400).json({
                 success: false,
                 message: "Every field required"
@@ -20,7 +20,7 @@ const createAnnouncement = async (req, res) => {
             department,
             year,
             section,
-            postedBy
+            postedBy: req.user.id
         });
 
         await data.save();
@@ -49,9 +49,9 @@ const getAnnouncements = async (req, res) => {
         const { department, year, section } = req.query;
 
         const data = await Announcement.find({
-            department: department,
-            year: year,
-            section: section
+            department,
+            year,
+            section
         }).sort({ createdAt: -1 });
 
         res.status(200).json({
