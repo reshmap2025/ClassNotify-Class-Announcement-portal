@@ -119,7 +119,7 @@ function AdminDashboard() {
 
                     <button
                         onClick={handleSubmit}
-                        className="w-full bg-blue-600 text-white p-3 rounded-full font-bold hover:bg-blue-700"
+                        className="w-full bg-greengit statusgit status-600 text-white p-3 rounded-full font-bold hover:bg-green-700"
                     >
                         OK
                     </button>
