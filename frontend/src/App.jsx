@@ -1,5 +1,4 @@
-
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { HashRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 import AdminRegister from "./Pages/Admin/AdminRegister";
 import AdminLogin from "./Pages/Admin/AdminLogin";
@@ -51,7 +50,7 @@ function RoleSelection() {
 function App() {
 
     return (
-        <BrowserRouter>
+        <HashRouter>
 
             <Routes>
 
@@ -69,7 +68,7 @@ function App() {
 
             </Routes>
 
-        </BrowserRouter>
+        </HashRouter>
     );
 }
 
