@@ -1,8 +1,9 @@
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { adminregisterschema } from "../../components/formschema/adminregisterschema";
+import { adminregisterschema } from "../../components/formschema/AdminRegisterSchema";
 import { useNavigate } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 function AdminRegister() {
 
@@ -16,7 +17,7 @@ function AdminRegister() {
 
         try {
 
-            const response = await fetch("http://localhost:5001/api/users/register", {
+            const response = await fetch(`${API_URL}/api/users/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
