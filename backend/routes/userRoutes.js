@@ -16,13 +16,13 @@ const authmiddleware = require("../middleware/authMiddleware");
 const authorizedrole = require("../middleware/roleMiddleware");
 const upload = require("../middleware/uploadMiddleware");
 
-// Register
+
 router.post("/register", registerUser);
 
-// Login
+
 router.post("/login", loginUser);
 
-// Get all users - Admin only
+
 router.get(
     "/getusers",
     authmiddleware,
@@ -30,13 +30,13 @@ router.get(
     getusers
 );
 
-// Get user by ID
+
 router.get("/:id", authmiddleware, getuserbyId);
 
-// Update user profile
+
 router.put("/:id", authmiddleware, updateuserprofile);
 
-// Upload profile photo
+
 router.post(
     "/upload-photo",
     authmiddleware,
@@ -44,7 +44,7 @@ router.post(
     uploadProfilePhoto
 );
 
-// Get profile photo
+
 router.get(
     "/photo",
     authmiddleware,

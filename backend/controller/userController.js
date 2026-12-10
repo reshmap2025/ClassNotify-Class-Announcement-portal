@@ -74,7 +74,7 @@ const registerUser = async (req, res, next) => {
 };
 
 
-// LOGIN USER
+
 const loginUser = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -137,7 +137,7 @@ const loginUser = async (req, res, next) => {
 };
 
 
-// GET ALL USERS
+
 const getusers = async (req, res, next) => {
   try {
     const users = await User.find().select("-password");
@@ -154,7 +154,7 @@ const getusers = async (req, res, next) => {
 };
 
 
-// GET LOGGED-IN USER
+
 const getuserbyId = async (req, res, next) => {
   try {
     const userdata = await User.findById(req.user.id)
@@ -178,8 +178,6 @@ const getuserbyId = async (req, res, next) => {
   }
 };
 
-
-// UPDATE LOGGED-IN USER PROFILE
 const updateuserprofile = async (req, res, next) => {
   try {
     const { name, email, department } = req.body;
@@ -239,7 +237,7 @@ const updateuserprofile = async (req, res, next) => {
 };
 
 
-// UPLOAD PROFILE PHOTO TO AWS S3
+
 const uploadProfilePhoto = async (req, res, next) => {
   try {
     if (!req.file) {
@@ -292,7 +290,7 @@ const uploadProfilePhoto = async (req, res, next) => {
 };
 
 
-// GET PROFILE PHOTO URL
+
 const getProfilePhoto = async (req, res, next) => {
   try {
     const user = await User.findById(req.user.id);
@@ -336,7 +334,7 @@ const getProfilePhoto = async (req, res, next) => {
 };
 
 
-// EXPORT ALL FUNCTIONS
+
 module.exports = {
   registerUser,
   loginUser,

@@ -7,11 +7,11 @@ const {
     getAnnouncements
 } = require("../controller/announcementController");
 
-// Import Middlewares
+
 const authMiddleware = require("../middleware/authMiddleware");
 const authorizedrole = require("../middleware/roleMiddleware");
 
-// Faculty Only - Create Announcement
+
 router.post(
     "/create",
     authMiddleware,
@@ -19,7 +19,7 @@ router.post(
     createAnnouncement
 );
 
-// Faculty and Student - View Announcements
+
 router.get(
     "/get",
     authMiddleware,
